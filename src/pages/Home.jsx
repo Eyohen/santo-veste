@@ -28,7 +28,10 @@ function Hero() {
             ))}
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-paper/90">
-            Fashion shaped by conviction. Designed for individuality. Rooted in identity.
+            Fashion shaped by conviction.
+          </p>
+            <p className="mt-1 max-w-md text-lg leading-relaxed text-paper/90">
+             Designed for individuality. Rooted in identity.
           </p>
           <p className="mt-3 max-w-md leading-relaxed text-paper/75">
             Santo Veste is a contemporary African fashion label exploring the relationship between what we believe, who
@@ -157,31 +160,43 @@ function HeroSlideshow({ children }) {
   );
 }
 
-const pillars = [
+const defaultPillars = [
   {
     title: 'Faith',
-    line: 'Belief gives it meaning.',
+    // line: 'Belief gives it meaning.',
     body: 'Our foundation is rooted in faith and the convictions that shape how we live. It informs our perspective, influences our creative expression and reminds us that what we stand for matters.',
-    image: '/brand/photo/pillar-faith.webp',
+    src: '/brand/photo/pillar-faith.webp',
     alt: 'A man with his eyes closed and face lifted to the sun, in a cream knit tee',
   },
   {
     title: 'Identity',
-    line: 'Identity gives it expression.',
+    // line: 'Identity gives it expression.',
     body: 'Individuality is personal. Style is one way it becomes visible. We create clothing for people who understand that personal style is more than appearance. It is an expression of character, perspective and self-belief.',
-    image: '/brand/photo/pillar-identity.webp',
+    src: '/brand/photo/pillar-identity.webp',
     alt: 'A man in sunglasses and a black jacket looking to one side against warm concrete',
   },
   {
     title: 'Heritage',
-    line: 'Rooted in heritage. Expressed in the present.',
+    // line: 'Rooted in heritage. Expressed in the present.',
     body: 'Our heritage is part of our identity, not a thing of the past. We draw from the richness of African culture and contemporary life to create a fashion language that feels relevant, individual and distinctly our own.',
-    image: '/brand/photo/pillar-heritage.webp',
+    src: '/brand/photo/pillar-heritage.webp',
     alt: 'A man in a black and gold patterned shirt looking into the distance',
   },
 ];
 
-function Pillars() {
+// Cards are managed in Admin > Home sections; the originals are the fallback.
+function useHomeTiles() {
+  const [tiles, setTiles] = useState(null);
+  useEffect(() => {
+    let live = true;
+    api('/home-tiles', { token: null }).then((res) => live && setTiles(res), () => live && setTiles({}));
+    return () => { live = false; };
+  }, []);
+  return tiles;
+}
+
+function Pillars({ tiles }) {
+  const pillars = tiles?.pillars?.length ? tiles.pillars : defaultPillars;
   return (
     <section className="container-x mt-20" aria-labelledby="pillars-title">
       <h2 id="pillars-title" className="display max-w-3xl text-2xl sm:text-3xl">
@@ -194,9 +209,9 @@ function Pillars() {
       </p>
       <ul className="mt-8 grid gap-4 md:grid-cols-3">
         {pillars.map((p) => (
-          <li key={p.title}>
+          <li key={p.id ?? p.title}>
             <div className="aspect-[4/5] overflow-hidden bg-chalk">
-              <img src={p.image} alt={p.alt} loading="lazy" className="h-full w-full object-cover" />
+              <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover" />
             </div>
             <h3 className="display mt-4 text-lg">{p.title}</h3>
             <p className="mt-1 text-charcoal">{p.line}</p>
@@ -272,7 +287,25 @@ function Rail() {
   );
 }
 
-function Lookbook() {
+const defaultLookbook = [
+  { src: '/brand/photo/woman-black-tee.webp', alt: 'A woman in sunglasses and a black tee, lit by warm sun' },
+  { src: '/brand/photo/pink-corduroy.webp', alt: 'A man in a pink corduroy jacket looking down at the camera' },
+  { src: '/brand/photo/pair-arch.webp', alt: 'A man and a woman in stone-coloured tees in front of an arched wall' },
+  { src: '/brand/photo/rack.webp', alt: 'Tees on a black rail in black, taupe, white and grey' },
+  { src: '/brand/photo/label-detail.webp', alt: 'A woven Santo Veste monogram label on black fabric' },
+];
+
+// Mosaic pattern repeated for however many photos the admin adds.
+const lookbookClasses = [
+  'aspect-[3/4] md:row-span-2 md:aspect-auto',
+  'aspect-[3/4] md:row-span-2 md:aspect-auto',
+  'col-span-2 aspect-[16/9]',
+  'aspect-square',
+  'aspect-square',
+];
+
+function Lookbook({ tiles }) {
+  const photos = tiles?.lookbook?.length ? tiles.lookbook : defaultLookbook;
   return (
     <section className="container-x mt-24" aria-labelledby="look-title">
       <h2 id="look-title" className="display text-2xl sm:text-3xl">
@@ -283,11 +316,9 @@ function Lookbook() {
         individuality into everyday life.
       </p>
       <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
-        <img src="/brand/photo/woman-black-tee.webp" alt="A woman in sunglasses and a black tee, lit by warm sun" loading="lazy" className="aspect-[3/4] h-full w-full object-cover md:row-span-2 md:aspect-auto" />
-        <img src="/brand/photo/pink-corduroy.webp" alt="A man in a pink corduroy jacket looking down at the camera" loading="lazy" className="aspect-[3/4] h-full w-full object-cover md:row-span-2 md:aspect-auto" />
-        <img src="/brand/photo/pair-arch.webp" alt="A man and a woman in stone-coloured tees in front of an arched wall" loading="lazy" className="col-span-2 aspect-[16/9] h-full w-full object-cover" />
-        <img src="/brand/photo/rack.webp" alt="Tees on a black rail in black, taupe, white and grey" loading="lazy" className="aspect-square h-full w-full object-cover" />
-        <img src="/brand/photo/label-detail.webp" alt="A woven Santo Veste monogram label on black fabric" loading="lazy" className="aspect-square h-full w-full object-cover" />
+        {photos.map((p, i) => (
+          <img key={p.id ?? p.src} src={p.src} alt={p.alt} loading="lazy" className={`h-full w-full object-cover ${lookbookClasses[i % lookbookClasses.length]}`} />
+        ))}
       </div>
     </section>
   );
@@ -322,13 +353,14 @@ function CustomBand() {
 }
 
 export default function Home() {
+  const tiles = useHomeTiles();
   return (
     <>
       <Hero />
-      <Pillars />
+      <Lookbook tiles={tiles} />
       <CategoryTiles />
       <Rail />
-      <Lookbook />
+      <Pillars tiles={tiles} />
       <CustomBand />
     </>
   );
