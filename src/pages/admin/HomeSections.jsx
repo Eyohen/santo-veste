@@ -35,7 +35,7 @@ export default function HomeSections() {
         <div className="table-scroll"><table><thead><tr><th>Image</th><th>{section === 'pillar' ? 'Text' : 'Description'}</th><th>Order</th><th>Status</th><th/></tr></thead><tbody>
           {rows.map((r) => <tr key={r.id}>
             <td><div className="product-cell"><img src={imgSrc(r.imageUrl)} alt="" style={{ width: 72, height: 90, objectFit: 'cover' }}/></div></td>
-            <td>{section === 'pillar' ? <><b>{r.title}</b><br/><small>{r.line}</small></> : (r.alt || <small>No description</small>)}</td>
+            <td>{section === 'pillar' ? <><b>{r.title}</b><br/><small>{(r.body || '').slice(0, 80)}</small></> : (r.alt || <small>No description</small>)}</td>
             <td>{r.sortOrder}</td><td><Status value={r.isActive ? 'Active' : 'Paused'}/></td>
             <td><div className="row-actions"><button aria-label="Edit" onClick={() => setEditing(r)}><Pencil size={15}/></button><button className="danger" aria-label="Remove" disabled={saving} onClick={() => remove(r)}><Trash2 size={15}/></button></div></td></tr>)}
         </tbody></table></div>
@@ -48,7 +48,7 @@ export default function HomeSections() {
 function TileModal({ tile, nextOrder, onClose, onSaved }) {
   const isPillar = tile.section === 'pillar';
   const [form, setForm] = useState({
-    section: tile.section, imageUrl: tile.imageUrl || '', alt: tile.alt || '', title: tile.title || '', line: tile.line || '', body: tile.body || '',
+    section: tile.section, imageUrl: tile.imageUrl || '', alt: tile.alt || '', title: tile.title || '', body: tile.body || '',
     sortOrder: tile.sortOrder ?? nextOrder, isActive: tile.isActive !== false,
   });
   const [uploading, setUploading] = useState(false);
@@ -83,7 +83,6 @@ function TileModal({ tile, nextOrder, onClose, onSaved }) {
         <p className="form-hint">PNG, JPG or WEBP, up to 5 MB.</p></div>
       {isPillar && <>
         <label>Title<input value={form.title} maxLength={80} onChange={(e) => set({ title: e.target.value })} placeholder="e.g. Faith"/></label>
-        <label>Subheading<input value={form.line} maxLength={200} onChange={(e) => set({ line: e.target.value })} placeholder="e.g. Belief gives it meaning."/></label>
         <label>Body<textarea rows={5} value={form.body} maxLength={1000} onChange={(e) => set({ body: e.target.value })}/></label>
       </>}
       <label>Image description (for screen readers)<input value={form.alt} maxLength={300} onChange={(e) => set({ alt: e.target.value })} placeholder="e.g. A man in a black tee on pale concrete steps"/></label>

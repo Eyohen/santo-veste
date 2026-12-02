@@ -163,21 +163,19 @@ function HeroSlideshow({ children }) {
 const defaultPillars = [
   {
     title: 'Faith',
-    // line: 'Belief gives it meaning.',
+
     body: 'Our foundation is rooted in faith and the convictions that shape how we live. It informs our perspective, influences our creative expression and reminds us that what we stand for matters.',
     src: '/brand/photo/pillar-faith.webp',
     alt: 'A man with his eyes closed and face lifted to the sun, in a cream knit tee',
   },
   {
     title: 'Identity',
-    // line: 'Identity gives it expression.',
     body: 'Individuality is personal. Style is one way it becomes visible. We create clothing for people who understand that personal style is more than appearance. It is an expression of character, perspective and self-belief.',
     src: '/brand/photo/pillar-identity.webp',
     alt: 'A man in sunglasses and a black jacket looking to one side against warm concrete',
   },
   {
     title: 'Heritage',
-    // line: 'Rooted in heritage. Expressed in the present.',
     body: 'Our heritage is part of our identity, not a thing of the past. We draw from the richness of African culture and contemporary life to create a fashion language that feels relevant, individual and distinctly our own.',
     src: '/brand/photo/pillar-heritage.webp',
     alt: 'A man in a black and gold patterned shirt looking into the distance',
@@ -214,8 +212,7 @@ function Pillars({ tiles }) {
               <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover" />
             </div>
             <h3 className="display mt-4 text-lg">{p.title}</h3>
-            <p className="mt-1 text-charcoal">{p.line}</p>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
+            <p className="mt-2 leading-relaxed text-charcoal">{p.body}</p>
           </li>
         ))}
       </ul>
