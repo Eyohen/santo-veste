@@ -12,10 +12,10 @@ const SECTIONS = {
 
 export default function HomeSections() {
   const [section, setSection] = useState('pillar');
-  const f = useFetch(`/admin/home-tiles?section=${section}`);
+  const f = useFetch('/admin/home-tiles', { section });
   const [mutate, saving] = useMutation();
   const [editing, setEditing] = useState(null);
-  const rows = listOf(f.data, 'tiles');
+  const rows = listOf(f.data, 'tiles').filter((r) => r.section === section);
   const meta = SECTIONS[section];
 
   const remove = async (r) => {
