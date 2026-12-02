@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 
 const makes = [
-  { title: 'Ready-to-wear', text: 'Modern everyday pieces made with premium fabrics, thoughtful construction and an easy sense of style.' },
-  { title: 'Custom-fitted', text: 'Personalised tailoring shaped around your proportions, preferences and the way you want to wear it.' },
-  { title: 'Premium basics', text: 'Refined wardrobe staples designed for comfort, repeat wear and effortless pairing.' },
-  { title: 'Limited drops', text: 'Small-batch collections and special collaborations released in carefully selected quantities.' },
+  { title: 'Ready-to-wear', text: 'Contemporary everyday pieces designed for individuality and personal expression.' },
+  { title: 'Custom-fitted', text: 'Tailored apparel solutions for individuals, organisations and businesses.' },
+  { title: 'Premium basics', text: 'Everyday essentials designed to become part of your personal expression.' },
+  { title: 'Limited drops', text: 'Collections and special collaborations released in limited quantities.' },
 ];
 
 export default function About() {
@@ -14,12 +14,10 @@ export default function About() {
         <div className="flex flex-col justify-center px-4 py-14 sm:px-6 lg:px-10 xl:pl-[max(2.5rem,calc((100vw-1440px)/2+2.5rem))]">
           <h1 id="about-title" className="display text-3xl sm:text-4xl">Who we are</h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed">
-            <strong>Santo Veste</strong> is a message-driven streetwear house that enables you to wear what you believe in.
+            <strong>Santo Veste</strong> is a contemporary African fashion label shaped by faith, identity and heritage.
           </p>
           <p className="mt-4 max-w-lg text-lg leading-relaxed text-charcoal">
-            We craft premium, ready-to-wear and custom clothing that carries your message with clarity, style and
-            purpose. Every piece is intentionally made to help you express your faith, your values, your heritage, your
-            culture, or simply who you are.
+            We create contemporary clothing shaped by conviction, designed for individuality and rooted in identity.
           </p>
         </div>
         <div className="min-h-[24rem] bg-chalk">
@@ -39,7 +37,7 @@ export default function About() {
         <div>
           <h2 className="display text-lg">Vision</h2>
           <p className="mt-4 text-xl leading-snug">
-            To be a global message-driven brand where every belief finds its voice through what you wear.
+            A contemporary fashion label rooted in faith, expressed through culture and defined by conviction.
           </p>
         </div>
       </section>
@@ -50,9 +48,9 @@ export default function About() {
             Faith. Identity. Heritage.
           </h2>
           <div className="space-y-4 text-lg leading-relaxed text-paper/85">
-            <p>Faith gives the brand meaning. Identity gives it expression. Heritage gives it cultural presence.</p>
-            <p>Together, they create a distinct and contemporary fashion brand for today and beyond.</p>
-            <p>Santo Veste sits where belief, self-expression and African heritage meet.</p>
+            <p>Fashion establishes the desire. Identity creates the connection. Belief gives the brand its meaning.</p>
+            <p>Santo Veste is a contemporary African fashion label creating expressive everyday clothing shaped by faith, identity and heritage.</p>
+            <p>Faith, identity and heritage are the three expressions behind every collection.</p>
           </div>
         </div>
       </section>

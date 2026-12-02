@@ -35,10 +35,10 @@ export default function Footer() {
               className="w-full border border-paper/30 bg-transparent px-4 py-3 text-sm placeholder:text-paper/50 focus:border-paper focus:outline-none"
             />
             <button type="submit" className="bg-paper px-5 text-sm font-semibold text-asphalt hover:bg-chalk">
-              Join
+              Sign up
             </button>
           </form>
-          <p className="mt-3 max-w-sm text-sm text-paper/60">One email before each release. No weekly noise.</p>
+          <p className="mt-3 max-w-sm text-sm text-paper/60">Be among the first to discover new collections, releases and stories from Santo Veste.</p>
         </div>
 
         <nav aria-label="Shop">
@@ -78,7 +78,7 @@ export default function Footer() {
 
       <div className="container-x relative flex flex-col gap-2 border-t border-paper/15 py-6 text-sm text-paper/60 sm:flex-row sm:justify-between">
         <p>© {new Date().getFullYear()} Santo Veste. All rights reserved.</p>
-        <p>Prices in Nigerian naira. Delivery across Nigeria.</p>
+        <p>Prices are listed in Nigerian naira. We deliver across Nigeria.</p>
       </div>
     </footer>
   );

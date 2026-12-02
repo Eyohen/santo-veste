@@ -5,7 +5,6 @@ import { useCategories, getProducts } from '../api/catalogue';
 import { api } from '../api/client';
 import useAsync from '../lib/useAsync';
 import ProductCard from '../components/product/ProductCard';
-import { BRAND } from '../lib/brand';
 
 // The one orchestrated moment on the site: the tagline rises line by line
 // while the hero photographs fade in and begin to cycle.
@@ -29,8 +28,11 @@ function Hero() {
             ))}
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-paper/90">
-            Santo Veste is a message-driven streetwear house. Every piece is made to help you express your faith, your
-            values, your heritage, your culture, or simply who you are.
+            Fashion shaped by conviction. Designed for individuality. Rooted in identity.
+          </p>
+          <p className="mt-3 max-w-md leading-relaxed text-paper/75">
+            Santo Veste is a contemporary African fashion label exploring the relationship between what we believe, who
+            we are and how we choose to express ourselves.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/shop" className="btn-light">
@@ -158,22 +160,22 @@ function HeroSlideshow({ children }) {
 const pillars = [
   {
     title: 'Faith',
-    keywords: 'Belief. Conviction. Purpose.',
-    line: 'Faith gives the brand meaning.',
+    line: 'Belief gives it meaning.',
+    body: 'Our foundation is rooted in faith and the convictions that shape how we live. It informs our perspective, influences our creative expression and reminds us that what we stand for matters.',
     image: '/brand/photo/pillar-faith.webp',
     alt: 'A man with his eyes closed and face lifted to the sun, in a cream knit tee',
   },
   {
     title: 'Identity',
-    keywords: 'Individuality. Confidence. Self-expression.',
     line: 'Identity gives it expression.',
+    body: 'Individuality is personal. Style is one way it becomes visible. We create clothing for people who understand that personal style is more than appearance. It is an expression of character, perspective and self-belief.',
     image: '/brand/photo/pillar-identity.webp',
     alt: 'A man in sunglasses and a black jacket looking to one side against warm concrete',
   },
   {
     title: 'Heritage',
-    keywords: 'African culture. Origin. Perspective.',
-    line: 'Heritage gives it cultural presence.',
+    line: 'Rooted in heritage. Expressed in the present.',
+    body: 'Our heritage is part of our identity, not a thing of the past. We draw from the richness of African culture and contemporary life to create a fashion language that feels relevant, individual and distinctly our own.',
     image: '/brand/photo/pillar-heritage.webp',
     alt: 'A man in a black and gold patterned shirt looking into the distance',
   },
@@ -185,6 +187,11 @@ function Pillars() {
       <h2 id="pillars-title" className="display max-w-3xl text-2xl sm:text-3xl">
         Faith. Identity. Heritage.
       </h2>
+      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-charcoal">
+        Three expressions. One point of view. We believe what you wear can say something about who you are, where you
+        come from and what matters to you. These convictions shape our approach to contemporary fashion and the
+        stories behind every collection.
+      </p>
       <ul className="mt-8 grid gap-4 md:grid-cols-3">
         {pillars.map((p) => (
           <li key={p.title}>
@@ -193,7 +200,7 @@ function Pillars() {
             </div>
             <h3 className="display mt-4 text-lg">{p.title}</h3>
             <p className="mt-1 text-charcoal">{p.line}</p>
-            <p className="mt-1 text-sm text-muted">{p.keywords}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
           </li>
         ))}
       </ul>
@@ -236,11 +243,16 @@ function Rail() {
   return (
     <section className="mt-24" aria-labelledby="rail-title">
       <div className="container-x mb-8 flex items-end justify-between gap-4">
-        <h2 id="rail-title" className="display text-2xl sm:text-3xl">
-          The collection
-        </h2>
+        <div>
+          <h2 id="rail-title" className="display text-2xl sm:text-3xl">
+            The Santo Veste collection
+          </h2>
+          <p className="mt-3 max-w-xl text-charcoal">
+            Explore contemporary pieces designed to become part of your everyday expression.
+          </p>
+        </div>
         <Link to="/shop" className="shrink-0 text-sm font-semibold link-underline">
-          View all products
+          Explore all collections
         </Link>
       </div>
       <ul className="scrollbar-hide flex snap-x scroll-pl-4 gap-3 overflow-x-auto px-4 sm:scroll-pl-6 sm:px-6 lg:scroll-pl-10 lg:px-10">
@@ -264,8 +276,12 @@ function Lookbook() {
   return (
     <section className="container-x mt-24" aria-labelledby="look-title">
       <h2 id="look-title" className="display text-2xl sm:text-3xl">
-        Wear what you believe in
+        Wear what you believe in.
       </h2>
+      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-charcoal">
+        Personal style is an expression of what matters to you. Discover pieces that bring your convictions and
+        individuality into everyday life.
+      </p>
       <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
         <img src="/brand/photo/woman-black-tee.webp" alt="A woman in sunglasses and a black tee, lit by warm sun" loading="lazy" className="aspect-[3/4] h-full w-full object-cover md:row-span-2 md:aspect-auto" />
         <img src="/brand/photo/pink-corduroy.webp" alt="A man in a pink corduroy jacket looking down at the camera" loading="lazy" className="aspect-[3/4] h-full w-full object-cover md:row-span-2 md:aspect-auto" />
@@ -283,14 +299,14 @@ function CustomBand() {
       <div className="container-x grid items-center gap-10 py-16 lg:grid-cols-[1.2fr_1fr]">
         <div>
           <h2 id="custom-title" className="display text-2xl sm:text-3xl">
-            Dressing a team, a school or an event?
+            Made for more than the everyday.
           </h2>
           <p className="mt-5 max-w-xl text-lg text-paper/80">
-            We make polos, tees, jerseys, uniforms and more with your logo, name or message. Printing, embroidery and
-            custom packaging, in runs from {BRAND.moq} pieces.
+            From considered everyday essentials to custom clothing and collective identity, Santo Veste offers tailored
+            apparel solutions for individuals, organisations and businesses.
           </p>
           <Link to="/custom" className="btn-light mt-8">
-            Request a quote
+            Enquire about custom orders
           </Link>
         </div>
         <ul className="grid grid-cols-3 gap-3">
