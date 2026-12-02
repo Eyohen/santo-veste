@@ -1,4 +1,7 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useReducedMotion } from 'framer-motion';
+import { api } from '../api/client';
 
 const makes = [
   { title: 'Ready-to-wear', text: 'Contemporary everyday pieces designed for individuality and personal expression.' },
@@ -6,6 +9,41 @@ const makes = [
   { title: 'Premium basics', text: 'Everyday essentials designed to become part of your personal expression.' },
   { title: 'Limited drops', text: 'Collections and special collaborations released in limited quantities.' },
 ];
+
+const defaultPhotos = [{
+  src: '/brand/photo/man-looking-up.webp',
+  alt: 'A man in a stone-coloured jacket and white tee looks up, lit by warm sun against curved concrete',
+}];
+
+// Photos are managed in Admin > Home sections > About page; the original is the fallback.
+function AboutPhotos() {
+  const [photos, setPhotos] = useState(defaultPhotos);
+  const [index, setIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
+  useEffect(() => {
+    let live = true;
+    api('/home-tiles', { token: null }).then((res) => live && res.about?.length && setPhotos(res.about), () => {});
+    return () => { live = false; };
+  }, []);
+  useEffect(() => {
+    if (reduceMotion || photos.length < 2) return undefined;
+    const id = setInterval(() => setIndex((i) => (i + 1) % photos.length), 4000);
+    return () => clearInterval(id);
+  }, [reduceMotion, photos.length]);
+  return (
+    <div className="relative min-h-[24rem] bg-chalk">
+      {photos.map((p, i) => (
+        <img
+          key={p.id ?? p.src}
+          src={p.src}
+          alt={i === index ? p.alt : ''}
+          aria-hidden={i !== index}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1200ms] motion-reduce:transition-none ${i === index ? 'opacity-100' : 'opacity-0'}`}
+        />
+      ))}
+    </div>
+  );
+}
 
 export default function About() {
   return (
@@ -20,13 +58,7 @@ export default function About() {
             We create contemporary clothing shaped by conviction, designed for individuality and rooted in identity.
           </p>
         </div>
-        <div className="min-h-[24rem] bg-chalk">
-          <img
-            src="/brand/photo/man-looking-up.webp"
-            alt="A man in a stone-coloured jacket and white tee looks up, lit by warm sun against curved concrete"
-            className="h-full w-full object-cover"
-          />
-        </div>
+        <AboutPhotos />
       </section>
 
       <section className="container-x mt-20 grid gap-10 md:grid-cols-2" aria-label="Mission and vision">
