@@ -242,7 +242,7 @@ export default function Design() {
   return (
     <div className="container-x py-10">
       <h1 className="display text-2xl sm:text-3xl">Design your t-shirt</h1>
-      <p className="mt-2 max-w-xl text-sm text-muted">Add text or your own artwork, drag it into place, then order. T-shirt from {formatPrice(BASE_PRICE)} plus a print fee by size, printed to order.</p>
+      <p className="mt-2 max-w-xl text-sm text-muted">Add text or artwork, drag it into place, then order. T-shirt from {formatPrice(BASE_PRICE)} plus a print fee by size, printed to order.</p>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,34rem)_1fr]">
         <div>
