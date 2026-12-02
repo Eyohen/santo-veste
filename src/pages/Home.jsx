@@ -163,7 +163,6 @@ function HeroSlideshow({ children }) {
 const defaultPillars = [
   {
     title: 'Faith',
-
     body: 'Our foundation is rooted in faith and the convictions that shape how we live. It informs our perspective, influences our creative expression and reminds us that what we stand for matters.',
     src: '/brand/photo/pillar-faith.webp',
     alt: 'A man with his eyes closed and face lifted to the sun, in a cream knit tee',
@@ -321,7 +320,10 @@ function Lookbook({ tiles }) {
   );
 }
 
-function CustomBand() {
+const defaultCustom = ['henley-polo-navy', 'band-collar-shirt-green', 'henley-sweatshirt-navy'].map((n) => ({ src: `/products/${n}.webp`, alt: '' }));
+
+function CustomBand({ tiles }) {
+  const images = tiles?.custom?.length ? tiles.custom : defaultCustom;
   return (
     <section className="mt-24 bg-asphalt text-paper" aria-labelledby="custom-title">
       <div className="container-x grid items-center gap-10 py-16 lg:grid-cols-[1.2fr_1fr]">
@@ -338,9 +340,9 @@ function CustomBand() {
           </Link>
         </div>
         <ul className="grid grid-cols-3 gap-3">
-          {['henley-polo-navy', 'band-collar-shirt-green', 'henley-sweatshirt-navy'].map((n) => (
-            <li key={n} className="aspect-[3/4] overflow-hidden bg-charcoal">
-              <img src={`/products/${n}.webp`} alt="" loading="lazy" className="h-full w-full object-cover" />
+          {images.map((img) => (
+            <li key={img.id ?? img.src} className="aspect-[3/4] overflow-hidden bg-charcoal">
+              <img src={img.src} alt={img.alt} loading="lazy" className="h-full w-full object-cover" />
             </li>
           ))}
         </ul>
@@ -358,7 +360,7 @@ export default function Home() {
       <CategoryTiles />
       <Rail />
       <Pillars tiles={tiles} />
-      <CustomBand />
+      <CustomBand tiles={tiles} />
     </>
   );
 }

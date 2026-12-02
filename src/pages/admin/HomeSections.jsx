@@ -7,6 +7,7 @@ import { Gate, Modal, Status, imgSrc, listOf } from './ui';
 
 const SECTIONS = {
   pillar: { label: 'Faith · Identity · Heritage', noun: 'card', note: 'The three cards under “Faith. Identity. Heritage.” on the home page.' },
+  custom: { label: 'Made for more than the everyday', noun: 'image', note: 'The images beside “Made for more than the everyday.” on the home page, shown three across.' },
   lookbook: { label: 'Wear what you believe in', noun: 'photo', note: 'The photo mosaic under “Wear what you believe in.” The first two photos show tall, the third wide, the rest square; the pattern repeats.' },
 };
 

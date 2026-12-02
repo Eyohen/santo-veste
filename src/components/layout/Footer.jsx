@@ -32,9 +32,9 @@ export default function Footer() {
               type="email"
               required
               placeholder="Email address"
-              className="w-full border border-paper/30 bg-transparent px-4 py-3 text-sm placeholder:text-paper/50 focus:border-paper focus:outline-none"
+              className="min-w-0 flex-1 border border-paper/30 bg-transparent px-4 py-3 text-sm placeholder:text-paper/50 focus:border-paper focus:outline-none"
             />
-            <button type="submit" className="bg-paper px-5 text-sm font-semibold text-asphalt hover:bg-chalk">
+            <button type="submit" className="shrink-0 whitespace-nowrap bg-paper px-6 text-sm font-semibold text-asphalt hover:bg-chalk">
               Sign up
             </button>
           </form>
