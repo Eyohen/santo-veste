@@ -5,7 +5,9 @@ import { saveDesign } from '../api/shop';
 import { useCart } from '../store/CartContext';
 import { formatPrice } from '../lib/format';
 
-const PRICE = 5000; // display only: the server prices custom t-shirts itself
+// Display only: the server prices custom t-shirts itself (keep in step with services/orders.js).
+const BASE_PRICE = 15000;
+const PRINT_EXTRA = { A4: 2000, A3: 4000, A2: 8000 };
 const SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
 const PHOTO = { w: 1080, h: 1350 };
 // The chest print area, as fractions of the 1080x1350 photo.
@@ -95,6 +97,7 @@ export default function Design() {
 
   const m = MODELS[model];
   const area = areaFor(model, printSize);
+  const unitPrice = BASE_PRICE + PRINT_EXTRA[printSize];
   const sel = layers.find((l) => l.id === selected);
 
   useEffect(() => {
@@ -206,12 +209,12 @@ export default function Design() {
 
       const [preview, artwork] = await Promise.all([toBlob(mock, 'image/jpeg', 0.9), toBlob(art)]);
       const design = await saveDesign({ model, printSize, preview, artwork });
-      addCustom(design, size, qty, PRICE, printSize);
+      addCustom(design, size, qty, unitPrice, printSize);
       toast.success('Added to your bag');
     } catch (err) {
       toast.error(err.message || 'Could not save your design. Please try again.');
     } finally { setBusy(false); }
-  }, [layers, m, model, area, printSize, size, qty, addCustom]);
+  }, [layers, m, model, area, printSize, size, qty, unitPrice, addCustom]);
 
   // Shown under the preview on phones (where the page is one column) and under "Your design" on desktop.
   const settingsPanel = sel && (
@@ -238,8 +241,8 @@ export default function Design() {
 
   return (
     <div className="container-x py-10">
-      <h1 className="display text-2xl sm:text-3xl">Design your own t-shirt</h1>
-      <p className="mt-2 max-w-xl text-sm text-muted">Add text or your own artwork, drag it into place, then order. {formatPrice(PRICE)} per t-shirt, printed to order.</p>
+      <h1 className="display text-2xl sm:text-3xl">Design your t-shirt</h1>
+      <p className="mt-2 max-w-xl text-sm text-muted">Add text or your own artwork, drag it into place, then order. T-shirt from {formatPrice(BASE_PRICE)} plus a print fee by size, printed to order.</p>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,34rem)_1fr]">
         <div>
@@ -295,7 +298,7 @@ export default function Design() {
               {Object.entries(PRINT_SIZES).map(([k, v]) => (
                 <button key={k} type="button" role="radio" aria-checked={printSize === k} onClick={() => setPrintSize(k)}
                   className={`px-5 py-2.5 text-left text-sm font-semibold ${printSize === k ? 'bg-asphalt text-paper' : 'border border-asphalt/25 hover:border-asphalt'}`}>
-                  {k}<span className="block text-xs font-normal opacity-70">{v.w} × {v.h} cm</span>
+                  {k}<span className="block text-xs font-normal opacity-70">{v.w} × {v.h} cm · +{formatPrice(PRINT_EXTRA[k])}</span>
                 </button>
               ))}
             </div>
@@ -368,7 +371,7 @@ export default function Design() {
               <span className="w-10 text-center text-sm" aria-live="polite">{qty}</span>
               <button type="button" aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(50, q + 1))} className="grid h-12 w-12 place-items-center hover:bg-chalk"><Plus size={14} /></button>
             </div>
-            <button type="button" onClick={submit} disabled={busy} className="btn-solid flex-1">{busy ? 'Saving your design…' : `Add to bag · ${formatPrice(PRICE * qty)}`}</button>
+            <button type="button" onClick={submit} disabled={busy} className="btn-solid flex-1">{busy ? 'Saving your design…' : `Add to bag · ${formatPrice(unitPrice * qty)}`}</button>
           </div>
           <p className="text-xs text-muted">Need 30 or more? <a href="/custom" className="link-underline">Request a bulk quote</a>.</p>
         </div>

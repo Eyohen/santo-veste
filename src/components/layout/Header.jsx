@@ -94,10 +94,10 @@ export default function Header() {
             Shop
           </button>
           <NavLink to="/design" className={navLink}>
-            Design your own
+            Design your Tees
           </NavLink>
           <NavLink to="/custom" className={navLink}>
-            Custom orders
+            Bulk orders
           </NavLink>
           <NavLink to="/about" className={navLink}>
             About
@@ -195,8 +195,8 @@ export default function Header() {
             {[
               ['All products', '/shop'],
               ...categories.map((c) => [c.name, `/shop/${c.slug}`]),
-              ['Design your own', '/design'],
-              ['Custom orders', '/custom'],
+              ['Design your Tees', '/design'],
+              ['Bulk orders', '/custom'],
               ['About', '/about'],
               ['Account', '/account'],
             ].map(([label, to]) => (

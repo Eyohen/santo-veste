@@ -4,8 +4,8 @@ export const BRAND = {
   tagline: 'Driven by belief.',
   phone: '+234 810 220 5566',
   phoneHref: 'tel:+2348102205566',
-  email: 'Timtropiks@gmail.com',
+  email: 'info@santoveste.com',
   social: '@SantoVeste',
   addressLines: ['2C Fagbile, off Clegg Street', 'Surulere, Lagos'],
-  moq: 30,
+  moq: 10,
 };
