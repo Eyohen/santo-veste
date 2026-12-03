@@ -38,7 +38,7 @@ function AboutPhotos() {
           src={p.src}
           alt={i === index ? p.alt : ''}
           aria-hidden={i !== index}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1200ms] motion-reduce:transition-none ${i === index ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-[1200ms] motion-reduce:transition-none ${i === index ? 'opacity-100' : 'opacity-0'}`}
         />
       ))}
     </div>
