@@ -32,7 +32,15 @@ const FONTS = [
   { label: 'Serif', family: 'Playfair Display' },
   { label: 'Marker', family: 'Permanent Marker' },
 ];
-const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@700&family=Pacifico&family=Playfair+Display:wght@700&family=Permanent+Marker&display=swap';
+// Extra free Google Fonts, offered in the separate "Font" dropdown.
+const FONT_OPTIONS = [
+  { family: 'Bebas Neue' },
+  { family: 'Oswald' },
+  { family: 'Lobster' },
+  { family: 'Caveat' },
+  { family: 'Righteous' },
+];
+const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald&family=Lobster&family=Caveat&family=Righteous&family=Anton&family=Montserrat:wght@700&family=Pacifico&family=Playfair+Display:wght@700&family=Permanent+Marker&display=swap';
 const LINE = 1.15;
 // Ready-made graphics from /public/custom. Add a file there and list it here to offer it.
 const GRAPHICS = [
@@ -187,7 +195,7 @@ export default function Design() {
     if (!layers.length) { toast.error('Add some text or an image to your design first.'); return; }
     setBusy(true);
     try {
-      await Promise.all(FONTS.map((f) => document.fonts.load(`40px "${f.family}"`).catch(() => null)));
+      await Promise.all([...FONTS, ...FONT_OPTIONS].map((f) => document.fonts.load(`40px "${f.family}"`).catch(() => null)));
       const photo = await loadImage(m.src);
 
       // Print-ready artwork: just the design, transparent background, high resolution.
@@ -225,8 +233,12 @@ export default function Design() {
           <>
             <textarea rows={2} value={sel.text} onChange={(e) => patch(sel.id, { text: e.target.value.slice(0, 80) })} className="field" aria-label="Text" />
             <div className="flex flex-wrap items-center gap-3">
-              <select value={sel.family} onChange={(e) => patch(sel.id, { family: e.target.value })} className="field !w-auto" aria-label="Font">
+              <select value={FONTS.some((f) => f.family === sel.family) ? sel.family : ''} onChange={(e) => patch(sel.id, { family: e.target.value })} className="field !w-auto" aria-label="Style">
+                {!FONTS.some((f) => f.family === sel.family) && <option value="" disabled>Style</option>}
                 {FONTS.map((f) => <option key={f.family} value={f.family}>{f.label}</option>)}</select>
+              <select value={FONT_OPTIONS.some((f) => f.family === sel.family) ? sel.family : ''} onChange={(e) => patch(sel.id, { family: e.target.value })} className="field !w-auto" aria-label="Font">
+                {!FONT_OPTIONS.some((f) => f.family === sel.family) && <option value="" disabled>Font</option>}
+                {FONT_OPTIONS.map((f) => <option key={f.family} value={f.family} style={{ fontFamily: `"${f.family}"` }}>{f.family}</option>)}</select>
               <label className="flex items-center gap-2 text-sm">Colour <input type="color" value={sel.color} onChange={(e) => patch(sel.id, { color: e.target.value })} className="h-9 w-12" /></label>
             </div>
           </>
