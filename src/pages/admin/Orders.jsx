@@ -67,6 +67,11 @@ function OrderDrawer({ id, onClose, onSaved }) {
     const res = await mutate(`/admin/orders/${id}`, { method: 'PATCH', body: { trackingNumber: tracking.trim() } }, 'Tracking number saved');
     if (res?.order) { f.setData(() => res); onSaved(res.order); } else if (res) toast('Saved');
   };
+  const ship = async () => {
+    const res = await mutate(`/admin/orders/${id}/ship`, { method: 'POST', body: { trackingNumber: tracking.trim() } }, 'Marked as shipped. Tracking email sent to the customer');
+    if (res?.order) { f.setData(() => res); setTracking(res.order.trackingNumber || ''); onSaved(res.order); }
+  };
+  const canShip = o?.status === 'processing' && o?.paymentStatus === 'paid';
   const addr = o?.shipping || {};
   return <Drawer title={o ? o.orderNumber : 'Order'} sub="Order details" onClose={onClose}>
     <Gate f={f} isEmpty={!o} empty="Order not found.">
@@ -84,7 +89,8 @@ function OrderDrawer({ id, onClose, onSaved }) {
         <section className="detail-block"><h3>Payment</h3><p className="detail-lines"><span>Reference: <b>{o.paymentReference || '—'}</b></span>{o.paymentChannel && <span>Channel: <b>{o.paymentChannel}</b></span>}<span>Status: <b>{o.paymentStatus || '—'}</b></span></p></section>
         <section className="detail-block"><h3>Shipping</h3>
           <div className="admin-form"><label>Tracking number<input value={tracking} onChange={(e) => setTracking(e.target.value)} placeholder="e.g. DHL-123456789"/></label></div>
-          <div className="modal-actions"><button className="primary-btn" onClick={save} disabled={saving || tracking.trim() === (o.trackingNumber || '')}>{saving ? 'Saving…' : 'Save tracking'}</button></div></section>
+          {canShip && <p className="detail-lines"><small>Leave the tracking number blank to generate one. It is emailed to {o.email}.</small></p>}
+          <div className="modal-actions">{canShip && <button className="primary-btn" onClick={ship} disabled={saving}>{saving ? 'Working…' : 'Mark as shipped & email tracking'}</button>}<button className="secondary-btn" onClick={save} disabled={saving || tracking.trim() === (o.trackingNumber || '')}>{saving ? 'Saving…' : 'Save tracking'}</button></div></section>
       </>}
     </Gate>
   </Drawer>;
