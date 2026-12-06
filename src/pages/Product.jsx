@@ -12,6 +12,7 @@ import ProductImage from '../components/product/ProductImage';
 import ProductCard from '../components/product/ProductCard';
 import ColorSwatches from '../components/product/ColorSwatches';
 import SizePicker from '../components/product/SizePicker';
+import WantMore from '../components/product/WantMore';
 import NotFound from './NotFound';
 
 function Accordion({ title, children, defaultOpen = false }) {
@@ -123,6 +124,7 @@ function ProductView({ product }) {
                 </span>
               )}
             </p>
+            {selected && selected.stock > 0 && <WantMore productLabel={`${product.name} (${color.name}, ${selected.size})`} />}
             <SizePicker variants={colorVariants} selected={size} onSelect={setSize} />
           </div>
 
