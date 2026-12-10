@@ -60,7 +60,7 @@ function TileModal({ tile, nextOrder, onClose, onSaved }) {
   const onFile = async (e) => {
     const file = e.target.files?.[0]; e.target.value = '';
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) { toast.error('That image is larger than 5 MB.'); return; }
+    if (file.size > 10 * 1024 * 1024) { toast.error('That image is larger than 10 MB.'); return; }
     setUploading(true);
     try { const { url } = await upload('/admin/uploads', file); set({ imageUrl: url }); } catch (err) { toast.error(err.message); }
     setUploading(false);
@@ -80,9 +80,9 @@ function TileModal({ tile, nextOrder, onClose, onSaved }) {
       <div className="field-group"><span className="group-label">Image <small>· {isPillar ? 'portrait (4:5) photos work best' : 'any orientation; it is cropped to fit'}</small></span>
         <div className="img-grid">
           {form.imageUrl && <div className="img-tile" style={{ width: 160, height: 200 }}><img src={imgSrc(form.imageUrl)} alt="" style={{ objectFit: 'cover' }}/></div>}
-          <label className="img-add">{uploading ? <span>Uploading…</span> : <><ImagePlus size={22}/><span>{form.imageUrl ? 'Replace image' : 'Upload image'}</span></>}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={onFile} disabled={uploading}/></label>
+          <label className="img-add">{uploading ? <span>Uploading…</span> : <><ImagePlus size={22}/><span>{form.imageUrl ? 'Replace image' : 'Upload image'}</span></>}<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={onFile} disabled={uploading}/></label>
         </div>
-        <p className="form-hint">PNG, JPG or WEBP, up to 5 MB.</p></div>
+        <p className="form-hint">PNG, JPG, WEBP or GIF, up to 10 MB.</p></div>
       {isPillar && <>
         <label>Title<input value={form.title} maxLength={80} onChange={(e) => set({ title: e.target.value })} placeholder="e.g. Faith"/></label>
         <label>Body<textarea rows={5} value={form.body} maxLength={1000} onChange={(e) => set({ body: e.target.value })}/></label>

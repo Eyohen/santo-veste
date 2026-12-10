@@ -46,7 +46,7 @@ function SlideModal({ slide, nextOrder, onClose, onSaved }) {
   const onFile = async (e) => {
     const file = e.target.files?.[0]; e.target.value = '';
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) { toast.error('That image is larger than 5 MB.'); return; }
+    if (file.size > 10 * 1024 * 1024) { toast.error('That image is larger than 10 MB.'); return; }
     setUploading(true);
     try { const { url } = await upload('/admin/uploads', file); set({ imageUrl: url }); } catch (err) { toast.error(err.message); }
     setUploading(false);
@@ -65,9 +65,9 @@ function SlideModal({ slide, nextOrder, onClose, onSaved }) {
       <div className="field-group"><span className="group-label">Image <small>· wide, landscape photos work best (at least 1600px across)</small></span>
         <div className="img-grid">
           {form.imageUrl && <div className="img-tile" style={{ width: 260, height: 150 }}><img src={imgSrc(form.imageUrl)} alt="" style={{ objectFit: 'cover', objectPosition: `${form.focusX}% ${form.focusY}%` }}/></div>}
-          <label className="img-add">{uploading ? <span>Uploading…</span> : <><ImagePlus size={22}/><span>{form.imageUrl ? 'Replace image' : 'Upload image'}</span></>}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={onFile} disabled={uploading}/></label>
+          <label className="img-add">{uploading ? <span>Uploading…</span> : <><ImagePlus size={22}/><span>{form.imageUrl ? 'Replace image' : 'Upload image'}</span></>}<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={onFile} disabled={uploading}/></label>
         </div>
-        <p className="form-hint">PNG, JPG or WEBP, up to 5 MB. The preview shows the crop at a typical wide screen.</p></div>
+        <p className="form-hint">PNG, JPG, WEBP or GIF, up to 10 MB. The preview shows the crop at a typical wide screen.</p></div>
       <label>Description (for screen readers)<input value={form.alt} maxLength={300} onChange={(e) => set({ alt: e.target.value })} placeholder="e.g. A man in a black tee on pale concrete steps"/></label>
       <div className="form-row">
         <label>Horizontal focus ({form.focusX}%)<input type="range" min="0" max="100" value={form.focusX} onChange={(e) => set({ focusX: e.target.value })}/></label>

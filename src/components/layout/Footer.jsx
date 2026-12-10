@@ -58,6 +58,7 @@ export default function Footer() {
             <li><Link to="/design" className="hover:underline">Design your Tees</Link></li>
             <li><Link to="/custom" className="hover:underline">Custom and bulk orders</Link></li>
             <li><Link to="/account" className="hover:underline">Track your order</Link></li>
+            {BRAND.whatsappChannel && <li><a href={BRAND.whatsappChannel} target="_blank" rel="noopener noreferrer" className="hover:underline">Join our WhatsApp Channel</a></li>}
           </ul>
         </nav>
 

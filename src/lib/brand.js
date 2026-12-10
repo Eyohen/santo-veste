@@ -8,4 +8,6 @@ export const BRAND = {
   social: '@SantoVeste',
   addressLines: ['2C Fagbile, off Clegg Street', 'Surulere, Lagos'],
   moq: 10,
+  // Set VITE_WHATSAPP_CHANNEL_URL (or paste the link here). The link is hidden until it is set.
+  whatsappChannel: import.meta.env.VITE_WHATSAPP_CHANNEL_URL || '',
 };
