@@ -118,7 +118,7 @@ function ProductModal({ product, categories, onClose, onSaved }) {
     setUploading(true);
     const urls = [];
     for (const file of files) {
-      if (file.size > 5 * 1024 * 1024) { toast.error(`${file.name} is larger than 5 MB.`); continue; }
+      if (file.size > 10 * 1024 * 1024) { toast.error(`${file.name} is larger than 10 MB.`); continue; }
       try { const { url } = await upload('/admin/uploads', file); urls.push(url); } catch (err) { toast.error(`${file.name}: ${err.message}`); }
     }
     setForm((s) => ({ ...s, images: [...s.images, ...urls] }));
@@ -164,8 +164,8 @@ function ProductModal({ product, categories, onClose, onSaved }) {
 
       <div className="field-group"><span className="group-label">Images <small>· the first image is the cover</small></span>
         <div className="img-grid">{form.images.map((src, i) => <div className="img-tile" key={src + i}><img src={imgSrc(src)} alt=""/>{i === 0 && <em>Cover</em>}<button type="button" aria-label="Remove image" onClick={() => set({ images: form.images.filter((_, j) => j !== i) })}><X size={13}/></button></div>)}
-          <label className="img-add">{uploading ? <span>Uploading…</span> : <><ImagePlus size={22}/><span>Add images</span></>}<input type="file" multiple accept="image/png,image/jpeg,image/webp" onChange={onFiles} disabled={uploading}/></label></div>
-        <p className="form-hint">PNG, JPG or WEBP, up to 5 MB each.</p></div>
+          <label className="img-add">{uploading ? <span>Uploading…</span> : <><ImagePlus size={22}/><span>Add images</span></>}<input type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif" onChange={onFiles} disabled={uploading}/></label></div>
+        <p className="form-hint">PNG, JPG, WEBP or GIF, up to 10 MB each.</p></div>
 
       <div className="field-group"><span className="group-label">Colours and stock</span>
         <div className="colour-add"><input value={colour.name} onChange={(e) => setColour({ ...colour, name: e.target.value })} placeholder="Colour name, e.g. Onyx" onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addColour(); } }}/><input type="color" aria-label="Colour swatch" value={colour.hex} onChange={(e) => setColour({ ...colour, hex: e.target.value })}/><button type="button" className="secondary-btn" onClick={addColour}><Plus size={14}/> Add colour</button></div>

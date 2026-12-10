@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useReducedMotion } from 'framer-motion';
 import { api } from '../api/client';
+import { BRAND } from '../lib/brand';
 
 const makes = [
   { title: 'Ready-to-wear', text: 'Contemporary everyday pieces designed for individuality and personal expression.' },
@@ -86,6 +87,18 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      {BRAND.whatsappChannel && (
+        <section className="container-x mt-20" aria-labelledby="channel-title">
+          <div className="flex flex-col items-start gap-6 bg-chalk p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+            <div>
+              <h2 id="channel-title" className="display text-xl sm:text-2xl">Join our WhatsApp Channel</h2>
+              <p className="mt-2 max-w-xl text-muted">Be first to see new drops and collections. We post them on the channel's status before anyone else.</p>
+            </div>
+            <a href={BRAND.whatsappChannel} target="_blank" rel="noopener noreferrer" className="btn-solid shrink-0">Join the channel</a>
+          </div>
+        </section>
+      )}
 
       <section className="container-x mt-20" aria-labelledby="make-title">
         <h2 id="make-title" className="display text-xl sm:text-2xl">What we create</h2>
