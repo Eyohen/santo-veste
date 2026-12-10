@@ -132,7 +132,7 @@ export default function Design() {
   const onFile = async (e) => {
     const file = e.target.files?.[0]; e.target.value = '';
     if (!file) return;
-    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { toast.error('Use a PNG, JPG or WEBP image.'); return; }
+    if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) { toast.error('Use a PNG, JPG, WEBP or GIF image.'); return; }
     if (file.size > MAX_IMG) { toast.error('That image is larger than 5 MB.'); return; }
     const url = URL.createObjectURL(file);
     try {
@@ -322,9 +322,9 @@ export default function Design() {
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={addText} className="btn-outline"><Type size={16} /> Add text</button>
               <label className="btn-outline cursor-pointer"><ImagePlus size={16} /> Upload image
-                <input type="file" accept="image/png,image/jpeg,image/webp" className="sr-only" onChange={onFile} /></label>
+                <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" className="sr-only" onChange={onFile} /></label>
             </div>
-            <p className="mt-2 text-xs text-muted">PNG, JPG or WEBP, up to 5 MB. Transparent PNGs print best.</p>
+            <p className="mt-2 text-xs text-muted">PNG, JPG, WEBP or GIF, up to 5 MB. Transparent PNGs print best. A GIF prints as its first frame.</p>
           </div>
 
           {layers.length > 0 && (
