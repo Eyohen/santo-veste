@@ -195,23 +195,25 @@ function useHomeTiles() {
 function Pillars({ tiles }) {
   const pillars = tiles?.pillars?.length ? tiles.pillars : defaultPillars;
   return (
-    <section className="container-x mt-20" aria-labelledby="pillars-title">
-      <h2 id="pillars-title" className="display max-w-3xl text-2xl sm:text-3xl">
-        Faith. Identity. Heritage.
-      </h2>
-      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-charcoal">
-        Three expressions. One point of view. We believe what you wear can say something about who you are, where you
-        come from and what matters to you. These convictions shape our approach to contemporary fashion and the
-        stories behind every collection.
-      </p>
+    <section className="mt-20" aria-labelledby="pillars-title">
+      <div className="container-x">
+        <h2 id="pillars-title" className="display max-w-3xl text-2xl sm:text-3xl">
+          Faith. Identity. Heritage.
+        </h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-charcoal">
+          Three expressions. One point of view. We believe what you wear can say something about who you are, where you
+          come from and what matters to you. These convictions shape our approach to contemporary fashion and the
+          stories behind every collection.
+        </p>
+      </div>
       <ul className="mt-8 grid gap-4 md:grid-cols-3">
         {pillars.map((p) => (
           <li key={p.id ?? p.title}>
             <div className="aspect-[4/5] overflow-hidden bg-chalk">
               <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover" />
             </div>
-            <h3 className="display mt-4 text-lg">{p.title}</h3>
-            <p className="mt-2 leading-relaxed text-charcoal">{p.body}</p>
+            <h3 className="display mt-4 px-4 text-lg sm:px-6 md:px-0">{p.title}</h3>
+            <p className="mt-2 px-4 leading-relaxed text-charcoal sm:px-6 md:px-0">{p.body}</p>
           </li>
         ))}
       </ul>
@@ -222,8 +224,8 @@ function Pillars({ tiles }) {
 function CategoryTiles() {
   const categories = useCategories();
   return (
-    <section className="container-x mt-24" aria-labelledby="cats-title">
-      <h2 id="cats-title" className="display mb-8 text-2xl sm:text-3xl">
+    <section className="mt-24" aria-labelledby="cats-title">
+      <h2 id="cats-title" className="display container-x mb-8 text-2xl sm:text-3xl">
         Shop by family
       </h2>
       <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -303,13 +305,15 @@ const lookbookClasses = [
 function Lookbook({ tiles }) {
   const photos = tiles?.lookbook?.length ? tiles.lookbook : defaultLookbook;
   return (
-    <section className="container-x mt-24" aria-labelledby="look-title">
-      <h2 id="look-title" className="display text-2xl sm:text-3xl">
-        Wear what you believe in.
-      </h2>
-      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-charcoal">
-        Discover pieces that bring your convictions and individuality into everyday life.
-      </p>
+    <section className="mt-24" aria-labelledby="look-title">
+      <div className="container-x">
+        <h2 id="look-title" className="display text-2xl sm:text-3xl">
+          Wear what you believe in.
+        </h2>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-charcoal">
+          Discover pieces that bring your convictions and individuality into everyday life.
+        </p>
+      </div>
       <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
         {photos.map((p, i) => (
           <img key={p.id ?? p.src} src={p.src} alt={p.alt} loading="lazy" className={`h-full w-full object-cover ${lookbookClasses[i % lookbookClasses.length]}`} />
