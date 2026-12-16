@@ -308,8 +308,7 @@ function Lookbook({ tiles }) {
         Wear what you believe in.
       </h2>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-charcoal">
-        Personal style is an expression of what matters to you. Discover pieces that bring your convictions and
-        individuality into everyday life.
+        Discover pieces that bring your convictions and individuality into everyday life.
       </p>
       <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
         {photos.map((p, i) => (
