@@ -206,14 +206,14 @@ function Pillars({ tiles }) {
           stories behind every collection.
         </p>
       </div>
-      <ul className="mt-8 grid gap-4 md:grid-cols-3">
+      <ul className="mt-10 grid md:grid-cols-3">
         {pillars.map((p) => (
-          <li key={p.id ?? p.title}>
-            <div className="aspect-[4/5] overflow-hidden bg-chalk">
-              <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover" />
+          <li key={p.id ?? p.title} className="group relative aspect-[4/5] overflow-hidden bg-chalk">
+            <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-asphalt/80 via-asphalt/40 to-transparent p-5 pt-24 text-paper sm:p-7 sm:pt-28">
+              <h3 className="display text-lg sm:text-xl">{p.title}</h3>
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-paper/90">{p.body}</p>
             </div>
-            <h3 className="display mt-4 px-4 text-lg sm:px-6 md:px-0">{p.title}</h3>
-            <p className="mt-2 px-4 leading-relaxed text-charcoal sm:px-6 md:px-0">{p.body}</p>
           </li>
         ))}
       </ul>
@@ -228,19 +228,22 @@ function CategoryTiles() {
       <h2 id="cats-title" className="display container-x mb-8 text-2xl sm:text-3xl">
         Shop by family
       </h2>
-      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 lg:grid-cols-4">
         {categories.map((c) => (
           <li key={c.slug}>
-            <Link to={`/shop/${c.slug}`} className="group relative block aspect-[4/5] overflow-hidden bg-chalk">
+            <Link to={`/shop/${c.slug}`} className="group relative block aspect-[3/4] overflow-hidden bg-chalk">
               {c.image && (
                 <img
                   src={c.image}
                   alt=""
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
               )}
-              <span className="display absolute bottom-0 left-0 bg-paper px-4 py-2.5 text-sm sm:text-base">{c.name}</span>
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-asphalt/70 to-transparent p-4 pt-16 text-paper sm:p-6 sm:pt-20">
+                <span className="display block text-sm sm:text-lg">{c.name}</span>
+                <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.2em] underline-offset-4 group-hover:underline">Shop now</span>
+              </span>
             </Link>
           </li>
         ))}
@@ -314,7 +317,7 @@ function Lookbook({ tiles }) {
           Discover pieces that bring your convictions and individuality into everyday life.
         </p>
       </div>
-      <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="mt-10 grid grid-cols-2 md:grid-cols-4">
         {photos.map((p, i) => (
           <img key={p.id ?? p.src} src={p.src} alt={p.alt} loading="lazy" className={`h-full w-full object-cover ${lookbookClasses[i % lookbookClasses.length]}`} />
         ))}
