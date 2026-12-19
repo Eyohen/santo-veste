@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Eye, ImagePlus, MoreHorizontal, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
@@ -112,6 +112,37 @@ function ProductModal({ product, categories, onClose, onSaved }) {
     const imagesByColor = { ...form.imagesByColor }; delete imagesByColor[name];
     set({ colours: form.colours.filter((c) => c.name !== name), imagesByColor });
   };
+  // Drag to reorder. The grid holds the pointer capture because the tiles move in the DOM while dragging.
+  const dragged = useRef(null);
+  const [dragging, setDragging] = useState(null);
+  const moveImage = (src, to) => setForm((s) => {
+    const from = s.images.indexOf(src);
+    if (from < 0 || to < 0 || to >= s.images.length || from === to) return s;
+    const images = [...s.images];
+    images.splice(to, 0, ...images.splice(from, 1));
+    return { ...s, images };
+  });
+  const startDrag = (e, src) => {
+    if (e.button !== 0 || e.target.closest('button')) return;
+    e.preventDefault();
+    e.currentTarget.focus();
+    e.currentTarget.parentElement.setPointerCapture(e.pointerId);
+    dragged.current = src; setDragging(src);
+  };
+  const onDrag = (e) => {
+    if (!dragged.current) return;
+    const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-index]');
+    if (over && e.currentTarget.contains(over)) moveImage(dragged.current, Number(over.dataset.index));
+  };
+  const endDrag = () => { dragged.current = null; setDragging(null); };
+  const onTileKey = (e, src, i) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!step || e.target !== e.currentTarget) return;
+    e.preventDefault();
+    const tile = e.currentTarget;
+    moveImage(src, i + step);
+    requestAnimationFrame(() => tile.focus());
+  };
   const onFiles = async (e) => {
     const files = [...(e.target.files || [])]; e.target.value = '';
     if (!files.length) return;
@@ -162,8 +193,8 @@ function ProductModal({ product, categories, onClose, onSaved }) {
       <label>Description<textarea required rows={3} value={form.description} onChange={(e) => set({ description: e.target.value })}/></label>
       <div className="form-row"><label>Fabrics<input value={form.fabrics} onChange={(e) => set({ fabrics: e.target.value })} placeholder="Cotton, piqué…"/></label><label>Features<input value={form.features} onChange={(e) => set({ features: e.target.value })} placeholder="Henley collar, embroidery available"/></label></div>
 
-      <div className="field-group"><span className="group-label">Images <small>· the first image is the cover</small></span>
-        <div className="img-grid">{form.images.map((src, i) => <div className="img-tile" key={src + i}><img src={imgSrc(src)} alt=""/>{i === 0 && <em>Cover</em>}<button type="button" aria-label="Remove image" onClick={() => set({ images: form.images.filter((_, j) => j !== i) })}><X size={13}/></button></div>)}
+      <div className="field-group"><span className="group-label">Images <small>· drag to reorder, the first image is the cover</small></span>
+        <div className="img-grid" onPointerMove={onDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>{form.images.map((src, i) => <div className={`img-tile sortable${dragging === src ? ' dragging' : ''}`} key={src} data-index={i} tabIndex={0} aria-label={`Image ${i + 1} of ${form.images.length}. Use left and right arrow keys to move.`} onPointerDown={(e) => startDrag(e, src)} onKeyDown={(e) => onTileKey(e, src, i)}><img src={imgSrc(src)} alt="" draggable={false}/>{i === 0 && <em>Cover</em>}<button type="button" aria-label="Remove image" onClick={() => set({ images: form.images.filter((_, j) => j !== i) })}><X size={13}/></button></div>)}
           <label className="img-add">{uploading ? <span>Uploading…</span> : <><ImagePlus size={22}/><span>Add images</span></>}<input type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif" onChange={onFiles} disabled={uploading}/></label></div>
         <p className="form-hint">PNG, JPG, WEBP or GIF, up to 10 MB each.</p></div>
 

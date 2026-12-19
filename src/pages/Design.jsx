@@ -246,8 +246,14 @@ export default function Design() {
 
         <label className="block text-sm">Size
           <input type="range" min="0.05" max={sel.type === 'image' ? 1 : 0.5} step="0.01" value={sel.size} onChange={(e) => patch(sel.id, { size: Number(e.target.value) })} className="mt-1 w-full" /></label>
-        <label className="block text-sm"><span className="inline-flex items-center gap-1.5"><RotateCw size={14} /> Rotate</span>
-          <input type="range" min="-180" max="180" step="1" value={sel.rot} onChange={(e) => patch(sel.id, { rot: Number(e.target.value) })} className="mt-1 w-full" /></label>
+        <div className="text-sm">
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5"><RotateCw size={14} /> Rotate <span className="text-muted">{sel.rot}°</span></span>
+            <button type="button" onClick={() => patch(sel.id, { rot: 0 })} disabled={sel.rot === 0} className="underline underline-offset-4 disabled:no-underline disabled:opacity-40">Reset to 0°</button>
+          </div>
+          <input type="range" min="-180" max="180" step="1" value={sel.rot} onChange={(e) => patch(sel.id, { rot: Number(e.target.value) })} className="mt-1 w-full" aria-label="Rotate" />
+          <p className="text-center text-xs text-muted" aria-hidden="true">| 0°</p>
+        </div>
       </div>
   );
 

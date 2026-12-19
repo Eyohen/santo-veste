@@ -42,3 +42,6 @@
 
 /* .table-scroll clips overflow; make room so the last row's menu (incl. Delete) stays reachable. */
 .table-scroll:has(.product-menu) { padding-bottom: 90px; }
+
+.img-tile.sortable { cursor: grab; touch-action: none; user-select: none; }
+.img-tile.sortable.dragging { cursor: grabbing; opacity: .55; outline: 2px solid #171714; outline-offset: -2px; }
