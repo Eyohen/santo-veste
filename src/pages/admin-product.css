@@ -39,3 +39,6 @@
 .product-menu button { width: 100%; display: flex; align-items: center; gap: 9px; padding: 8px 9px; border-radius: 3px; color: #4c473f; font-size: 10px; text-align: left; }
 .product-menu button:hover { background: #f1eee7; color: #171714; }
 .product-menu button.danger { color: #9a4638; }
+
+/* .table-scroll clips overflow; make room so the last row's menu (incl. Delete) stays reachable. */
+.table-scroll:has(.product-menu) { padding-bottom: 90px; }
